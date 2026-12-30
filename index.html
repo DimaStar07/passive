@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пассивный залог</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:940px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
+.n{font-size:13px;color:#5b6b73}
+.q{font-size:15px;margin-bottom:8px}.opts{display:flex;flex-direction:column;gap:6px}.opts button{text-align:left}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}</style></head>
+<body><header><h1>Пассивный залог — Passive Voice</h1><div class="sub">Образование пассива во всех временах + тренажёр.</div></header>
+<main><div class="tabs" id="tabs"></div><div id="content"></div></main>
+<script>
+var PASS=[
+ ['Present Simple','am/is/are + V3','The letter is written every day.'],
+ ['Past Simple','was/were + V3','The letter was written yesterday.'],
+ ['Future Simple','will be + V3','The letter will be written tomorrow.'],
+ ['Present Perfect','have/has been + V3','The letter has been written.'],
+ ['Present Continuous','am/is/are being + V3','The letter is being written now.'],
+ ['Модальные','can/must/should + be + V3','It must be done.']
+];
+var TEST=[
+ {q:'The house ___ built in 1990.',opts:['is','was','were','been'],ans:1,why:'Past Simple passive: was + V3.'},
+ {q:'The work ___ finished by now.',opts:['has been','is','have been','was'],ans:0,why:'Present Perfect passive: has been + V3.'},
+ {q:'This song ___ sung every morning.',opts:['is','is being','is been','being'],ans:0,why:'Present Simple passive: is + V3.'},
+ {q:'The letters ___ sent tomorrow.',opts:['will','will be','are being','were'],ans:1,why:'Future Simple passive: will be + V3.'},
+ {q:'The problem ___ discussing now.',opts:['is','is being','has been','was'],ans:1,why:'Present Continuous passive: is being + V3.'},
+ {q:'Homework must ___ on time.',opts:['be','being','been','is'],ans:0,why:'Модальный пассив: must + be + V3.'}
+];
+var tabs=document.getElementById('tabs'),content=document.getElementById('content');
+var tabsData=['Схема','Тренажёр'];var cur=0;
+function renderTabs(){tabs.innerHTML='';tabsData.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.className=(i===cur?'on':'');b.onclick=function(){cur=i;render();};tabs.appendChild(b);});}
+function render(){renderTabs();var c=content;c.innerHTML='';
+ if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>Формулы пассива</h2>';
+  PASS.forEach(function(t){var x=document.createElement('div');x.className='card';
+   x.innerHTML='<b>'+t[0]+'</b><div class="f">'+t[1]+'</div><div class="n">'+t[2]+'</div>';d.appendChild(x);});
+  var note=document.createElement('div');note.className='card';note.innerHTML='<b>Когда использовать:</b> когда важно что делается, а не кто делает; в научных и официальных текстах.';d.appendChild(note);c.appendChild(d);}
+ else{var d=document.createElement('div');d.innerHTML='<h2>Тренажёр</h2>';var done=0;
+  TEST.forEach(function(t,i){var x=document.createElement('div');x.className='card';
+   x.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="opts"></div><div class="fb"></div>';
+   var opts=x.querySelector('.opts'),fb=x.querySelector('.fb');
+   t.opts.forEach(function(o,j){var b=document.createElement('button');b.textContent=o;b.onclick=function(){var ok=j===t.ans;if(ok)done++;
+    fb.innerHTML=(ok?'<span class="ok">Верно!</span> ':'<span class="bad">Неверно.</span> ')+t.why;fb.classList.add('show');
+    document.getElementById('done').textContent=done;};opts.appendChild(b);});
+   d.appendChild(x);});
+  var sc=document.createElement('div');sc.className='score';sc.innerHTML='Правильно: <b id="done">0</b> из '+TEST.length;d.appendChild(sc);c.appendChild(d);}
+}
+render();
+<\/script></body></html>
